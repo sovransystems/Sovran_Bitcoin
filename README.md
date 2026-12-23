@@ -1,13 +1,17 @@
 # Sovran_Bitcoin
 
-**An opinionated, Tor-first Bitcoin stack for [NixOS](https://github.com/NixOS/nixpkgs).** A standalone flake packaging the Bitcoin/Lightning engine of [Sovran SystemsOS](https://git.sovransystems.com/Sovran_Systems/Sovran_SystemsOS) — “nix-bitcoin, with Sovran defaults.”
+[![CI](https://github.com/sovransystems/Sovran_Bitcoin/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/sovransystems/Sovran_Bitcoin/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/sovransystems/Sovran_Bitcoin)](https://github.com/sovransystems/Sovran_Bitcoin/releases/latest)
+[![License: AGPL-3.0](https://img.shields.io/badge/License-AGPL%203.0-blue.svg)](LICENSE)
+
+**An opinionated, Tor-first Bitcoin stack for [NixOS](https://github.com/NixOS/nixpkgs).** A standalone flake packaging the Bitcoin/Lightning engine of [SovranOS](https://github.com/sovransystems/SovranOS) — “nix-bitcoin, with Sovran defaults.”
 
 - LND only; Tor-proxied traffic and onion services by default.
 - Strict nix-bitcoin systemd hardening; secrets are generated on first activation.
 - Optional Zeus/BitBanana node access, NWC wallet connections, RTL, BTCPay, Mempool and Lightning Addresses.
 - Services bind to loopback; exposing clearnet endpoints is up to your web server.
 
-Vendored from [fort-nix/nix-bitcoin](https://github.com/fort-nix/nix-bitcoin) (MIT) and Sovran SystemsOS (AGPL-3.0); see `THIRD_PARTY_NOTICES.md`.
+Vendored from [fort-nix/nix-bitcoin](https://github.com/fort-nix/nix-bitcoin) (MIT) and SovranOS (AGPL-3.0); see `THIRD_PARTY_NOTICES.md`.
 
 ## Quick start
 
@@ -16,7 +20,7 @@ Vendored from [fort-nix/nix-bitcoin](https://github.com/fort-nix/nix-bitcoin) (M
 {
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-    sovran-bitcoin.url = "github:naturallaw777/Sovran_Bitcoin";
+    sovran-bitcoin.url = "github:sovransystems/Sovran_Bitcoin";
   };
 
   outputs = { self, nixpkgs, sovran-bitcoin }: {
@@ -160,6 +164,10 @@ At activation, the one-shot `setup-secrets` service writes generated secrets to 
 | `packages.<system>.*` | `rtl`, `mempool-backend`, `mempool-frontend`, `nwc`, and `albyhub` (a backwards-compatible alias for `nwc`). |
 
 Use `overlays.default` on its own if you want the packages without the NixOS module.
+
+## Contributing and security
+
+See [`CONTRIBUTING.md`](CONTRIBUTING.md) to submit changes. Report vulnerabilities privately as described in [`SECURITY.md`](SECURITY.md).
 
 ## License
 

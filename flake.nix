@@ -23,6 +23,10 @@
       sovran-bitcoin = prev.callPackage ./packages { };
     };
 
+    # Fully evaluate a system without making the check depend on building or
+    # downloading that system.
+    evalOnly = builtins.unsafeDiscardStringContext;
+
     # Full-stack regtest configuration used by the evaluation check below.
     demoSystem = system: lib.nixosSystem {
       inherit system;
@@ -71,12 +75,12 @@
       {
         # Full-stack regtest configuration evaluation.
         demo-system-eval = pkgs.runCommand "sovran-bitcoin-demo-eval" {
-          drvPath = (demoSystem system).config.system.build.toplevel.drvPath;
+          drvPath = evalOnly (demoSystem system).config.system.build.toplevel.drvPath;
         } "echo ok > $out";
 
         # Evaluation with only the base node enabled.
         base-node-eval = pkgs.runCommand "sovran-bitcoin-base-eval" {
-          drvPath = (lib.nixosSystem {
+          drvPath = evalOnly (lib.nixosSystem {
             inherit system;
             modules = [
               self.nixosModules.sovran-bitcoin

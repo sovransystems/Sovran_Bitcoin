@@ -1,6 +1,6 @@
 # Security Policy — Sovran\_Bitcoin
 
-**Project:** `naturallaw777/Sovran_Bitcoin` — an opinionated, Tor-first Bitcoin & Lightning
+**Project:** `sovransystems/Sovran_Bitcoin` — an opinionated, Tor-first Bitcoin & Lightning
 stack for NixOS (bitcoind, electrs, LND, BTCPay Server, RTL, Mempool, Sovran NWC / Alby Hub, LNURL).
 **Maintainer contact:** <support@sovransystems.com>
 

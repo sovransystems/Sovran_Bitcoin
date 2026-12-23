@@ -7,7 +7,7 @@
 
 {
   # Add to your flake inputs:
-  #   inputs.sovran-bitcoin.url = "git+https://git.sovransystems.com/Sovran_Systems/Sovran_Bitcoin";
+  #   inputs.sovran-bitcoin.url = "github:sovransystems/Sovran_Bitcoin";
   # and import the module:
   #   imports = [ inputs.sovran-bitcoin.nixosModules.default ];
   #
