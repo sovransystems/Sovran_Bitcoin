@@ -19,11 +19,11 @@ assert lib.assertMsg (supportedNode nodejs_22 && supportedNode nodejs-slim_22)
   "RTL requires Node.js 22.23.5 or newer in the 22.x series; update nixpkgs.";
 let self = stdenvNoCC.mkDerivation {
   pname = "rtl";
-  version = "0.15.18";
+  version = "0.15.19";
 
   src = fetchurl {
     url = "https://github.com/Ride-The-Lightning/RTL/archive/refs/tags/v${self.version}.tar.gz";
-    hash = "sha256-dHW4NlZvOECM8a7+dghZgw078HsNOmZfW8kf4Fv8LXU=";
+    hash = "sha256-QpiHiPNqxXEAnUrgUvlvi09baYlIJnV5PPMJHndwgKQ=";
   };
 
   passthru = {
@@ -35,7 +35,7 @@ let self = stdenvNoCC.mkDerivation {
       # TODO-EXTERNAL: Remove `npmFlags` when no longer required
       # See: https://github.com/Ride-The-Lightning/RTL/issues/1182
       npmFlags = "--legacy-peer-deps";
-      hash = "sha256-l5SOTCVpf7Wdk5ieBgr2dokMCxUTCq7TFr2ndP50xjE=";
+      hash = "sha256-Imj9QLxTNBSiZFAO7FFndEhIQpJaEyt8/o5OwK1R7gU=";
     };
   };
 

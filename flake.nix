@@ -109,6 +109,13 @@
           inherit overlay;
         };
 
+        # Mempool must not run on a Node.js with the JSON.parse() vulnerability.
+        mempool = import ./tests/mempool.nix {
+          inherit system;
+          inherit nixpkgs;
+          inherit overlay;
+        };
+
         # REST and gRPC lndconnect helpers, including the gRPC onion mapping.
         lndconnect = import ./tests/lndconnect.nix {
           inherit system;

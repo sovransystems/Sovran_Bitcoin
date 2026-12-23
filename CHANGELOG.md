@@ -6,6 +6,18 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.2.5] - 2026-12-23
+
+### Security
+
+- Mempool no longer runs on a Node.js 26 release affected by
+  [CVE-2026-143945](https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability),
+  a critical memory corruption bug in `JSON.parse()`. A client that can reach
+  Mempool could crash it and possibly run code as the `mempool` user. Mempool
+  uses Node.js 26 when the host's nixpkgs provides `26.15.1` or newer, and
+  falls back to Node.js 24, which is not affected, otherwise. RTL uses Node.js
+  22 and was not affected.
+
 ### Added
 
 - GitHub Actions CI: evaluates all flake outputs and demo systems, and builds
@@ -13,10 +25,34 @@ This project follows [Semantic Versioning](https://semver.org/).
   weekly run repeats this against the newest `nixos-unstable`.
 - Contribution guide, bug report form, and pull request template.
 
+### Changed
+
+- Updated the vendored Mempool (`mempool-backend`, `mempool-frontend`) from
+  `3.3.2` to `3.3.3`, an upstream dependency update.
+- Updated the vendored Ride The Lightning (`rtl`) package from `0.15.18` to
+  `0.15.19`: Easy Autoloop on the Loop page, fixes to Loop Out's prepay fee
+  limit and to marking LND invoices as paid, and receiving to BOLT 12 offers,
+  which needs LND `0.22.0` (the locked nixpkgs has `0.21.8-beta`).
+- `flake.lock` is unchanged: `nixos-unstable` does not have Node.js `26.15.1`
+  yet, so Mempool uses Node.js `24.22.3` with the locked nixpkgs.
+
 ### Fixed
 
 - `nix flake check` no longer builds or downloads the complete demo systems.
   Those two checks now only evaluate them, as intended.
+
+### Testing
+
+- New `mempool` check: fails if Mempool would run on an affected Node.js, and
+  covers both the fallback and the return to Node.js 26.
+
+### Upgrade notes
+
+- If you use Mempool, update soon. Refresh the flake input and rebuild; the
+  `mempool` service restarts on the new Node.js. Updating `nixpkgs` alone is
+  not enough while your channel has a Node.js 26 older than `26.15.1`.
+- Reload open RTL browser tabs after upgrading.
+- No configuration or database migration is required.
 
 ### Documentation
 
@@ -706,7 +742,8 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 - Initial tagged release.
 
-[Unreleased]: https://github.com/sovransystems/Sovran_Bitcoin/compare/1.2.4...HEAD
+[Unreleased]: https://github.com/sovransystems/Sovran_Bitcoin/compare/1.2.5...HEAD
+[1.2.5]: https://github.com/sovransystems/Sovran_Bitcoin/compare/1.2.4...1.2.5
 [1.2.4]: https://github.com/sovransystems/Sovran_Bitcoin/compare/1.2.3...1.2.4
 [1.2.3]: https://github.com/sovransystems/Sovran_Bitcoin/compare/1.2.2...1.2.3
 [1.2.2]: https://github.com/sovransystems/Sovran_Bitcoin/compare/1.2.1...1.2.2
