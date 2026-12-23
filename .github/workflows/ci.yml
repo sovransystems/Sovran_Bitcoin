@@ -27,8 +27,11 @@ jobs:
         with:
           persist-credentials: false
 
+      # Installs upstream Nix, the one NixOS uses. Determinate Nix fails on
+      # tests/bitcoin-btcpay-hardening.nix, which reads generated config files
+      # from the store during evaluation.
       - name: Install Nix
-        uses: DeterminateSystems/nix-installer-action@3138316df39ed29be04236d7ffc686fa525866aa # v23
+        uses: cachix/install-nix-action@f0447bf06aa65bf41cbcb8dc59be1676534b620c # v32.1.1
 
       # Hosts usually pair this flake with their own, newer nixpkgs. The weekly
       # run finds upstream breakage before users do. Nothing is committed.
