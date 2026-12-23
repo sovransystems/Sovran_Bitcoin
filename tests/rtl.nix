@@ -69,10 +69,10 @@ assert lib.assertMsg (node.authentication.macaroonPath == "/var/lib/rtl/macaroon
   "macaroonPath must be the copied-macaroon directory";
 assert lib.assertMsg (!(node.authentication ? boltzMacaroonPath) && !(node.settings ? boltzServerUrl))
   "RTL v0.15.13 removed Boltz settings";
-assert lib.assertMsg (lib.versionAtLeast rtlPackage.version "0.15.18")
-  "the default RTL package must include the 0.15.18 session, websocket and LND fixes";
+assert lib.assertMsg (lib.versionAtLeast rtlPackage.version "0.15.19")
+  "the default RTL package must be 0.15.19 or newer";
 assert lib.assertMsg (lib.versionAtLeast rtlPackage.nodejsRuntime.version "22.23.5")
-  "RTL must use a Node.js runtime meeting the 0.15.18 floor (22.23.5+)";
+  "RTL must use a Node.js runtime meeting the RTL floor (22.23.5+)";
 assert lib.assertMsg (!(builtins.tryEval (rtlPackage.override { nodejs_22 = oldBuildNode; })).success)
   "RTL must reject an outdated Node.js build toolchain";
 assert lib.assertMsg (!(builtins.tryEval (rtlPackage.override { nodejs-slim_22 = oldRuntimeNode; })).success)

@@ -2,6 +2,8 @@
 # This local copy does not fetch or import nix-bitcoin.
 { lib
 , stdenvNoCC
+, nodejs_24
+, nodejs-slim_24
 , nodejs_26
 , nodejs-slim_26
 , fetchFromGitHub
@@ -18,28 +20,35 @@
 , napi-rs-cli
 }:
 rec {
-  nodejs = nodejs_26;
-  nodejsRuntime = nodejs-slim_26;
+  # Upstream uses Node.js 26, but releases before 26.15.1 have a critical
+  # JSON.parse() memory corruption bug (CVE-2026-143945) that a client can
+  # trigger remotely. The host's nixpkgs provides Node.js, so fall back to
+  # Node.js 24, which is not affected, when its Node.js 26 is older than that.
+  nodejs26IsFixed =
+    lib.versionAtLeast nodejs_26.version "26.15.1"
+    && lib.versionAtLeast nodejs-slim_26.version "26.15.1";
+  nodejs = if nodejs26IsFixed then nodejs_26 else nodejs_24;
+  nodejsRuntime = if nodejs26IsFixed then nodejs-slim_26 else nodejs-slim_24;
 
-  version = "3.3.2";
+  version = "3.3.3";
 
   src = fetchFromGitHub {
     owner = "mempool";
     repo = "mempool";
     tag = "v${version}";
-    hash = "sha256-xMMBr3bSOwVNgpjOPVf7MEcGvhhNneTsE8PH9sLUr30=";
+    hash = "sha256-OUi0P/8MQx5f1tFlv4l6/Wotl/dJWj/Ckge8k/ZD3PA=";
   };
 
   nodeModules = {
     frontend = fetchNodeModules {
       inherit src nodejs;
       sourceRoot = "source/frontend";
-      hash = "sha256-LRK2W5Ypml5QSTWTHtUpilDXm5gIt13wL0pGBgkhhvk=";
+      hash = "sha256-GEjcuhmHneS5JI7r7GrcE795KvTHh8kgOkWdbXWisc0=";
     };
     backend = fetchNodeModules {
       inherit src nodejs;
       sourceRoot = "source/backend";
-      hash = "sha256-jszxFq1+H9D0p0NNB6q0iFoVy2gLAmdlnzPDK8ywJo0=";
+      hash = "sha256-I/mZ+1OB9MCCI0zmQtMISyNirD0+Zq2hbp7O/lRYCmE=";
     };
   };
 
