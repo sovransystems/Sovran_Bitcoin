@@ -6,6 +6,69 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.2.4] - 2026-12-23
+
+### Fixed
+
+- Fixed BTCPay Server losing its LND connection with BTCPay Server `2.5.0` and
+  newer. BTCPayServer.Lightning `1.8` ignores `certfilepath` in the connection
+  string, so BTCPay rejected LND's self-signed certificate (`UntrustedRoot`,
+  "The SSL connection could not be established"). With the `lnd` backend, the
+  `btcpayserver` unit now builds a CA bundle from the system CAs plus LND's
+  certificate in `/run/btcpayserver` and uses it via `SSL_CERT_FILE`.
+  Certificate validation stays on, the system trust store is unchanged, and
+  older BTCPay packages keep working.
+
+### Changed
+
+- Refreshed the locked `nixpkgs` `nixos-unstable` revision from `a349d4b`
+  (2026-12-09) to `23bf328` (2026-12-16):
+  - `btcpayserver`: `2.4.7` → `2.5.0` (closes 181 security advisory reports
+    upstream; see Upgrade notes for breaking changes)
+  - `nbxplorer`: `2.6.23` → `2.6.25`
+  - `nginx` (used by `mempool-frontend`): `1.30.8` → `1.30.9`
+  - `nodejs_26` (used by `mempool`): `26.14.0` → `26.15.0`
+  - `mariadb`: `11.4.13` → `11.4.14`
+  - Unchanged: `bitcoind` `32.1`, `lnd` `0.21.8-beta`, `lndinit`
+    `0.1.38-beta`, `lndconnect` `0.2.1`, `electrs` `0.12.1`, `tor`
+    `0.4.9.18`, `nodejs_22` `22.24.0`, `python3` `3.14.10`, `openssl` `3.5.9`.
+
+### Testing
+
+- `tests/bitcoin-btcpay-hardening.nix` now generates LND's certificate with the
+  real secrets script and checks that the system CAs alone reject it, that the
+  BTCPay CA bundle accepts it for `127.0.0.1`, and that the system CAs remain
+  in the bundle.
+
+### Upgrade notes
+
+- Back up the BTCPay database, then refresh the flake input and rebuild:
+
+  ```bash
+  sudo -u postgres pg_dump btcpayserver > btcpay-backup.sql
+  nix flake update sovran-bitcoin
+  sudo nixos-rebuild switch --flake .#myhost
+  ```
+
+  If your host has its own `nixpkgs` input, BTCPay's version comes from that
+  input; the LND fix applies either way.
+- **BTCPay Server `2.5.0` breaking changes:** on-chain invoices need at least
+  one confirmation to settle; Payjoin and the S3, Azure and Google Cloud
+  storage backends are removed; non-English checkout translations must be
+  downloaded as language packs; and servers older than `2.0.0` must upgrade to
+  `2.0.x` first.
+- Stores using the internal LND node need no reconfiguration. Stores with a
+  custom connection string to an external LND that has a self-signed
+  certificate are not covered by this fix.
+
+## [1.2.3] - 2026-12-13
+
+### Changed
+
+- Updated the `nixos-unstable` lock from `e713fda` to `a349d4b`.
+- Tor updates from `0.4.9.17` to `0.4.9.18` when using the updated nixpkgs pin.
+- RTL remains at `0.15.18`; no RTL package update is included.
+
 ## [1.2.2] - 2026-12-01
 
 ### Changed
@@ -626,7 +689,9 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 - Initial tagged release.
 
-[Unreleased]: https://github.com/naturallaw777/Sovran_Bitcoin/compare/1.2.2...HEAD
+[Unreleased]: https://github.com/naturallaw777/Sovran_Bitcoin/compare/1.2.4...HEAD
+[1.2.4]: https://github.com/naturallaw777/Sovran_Bitcoin/compare/1.2.3...1.2.4
+[1.2.3]: https://github.com/naturallaw777/Sovran_Bitcoin/compare/1.2.2...1.2.3
 [1.2.2]: https://github.com/naturallaw777/Sovran_Bitcoin/compare/1.2.1...1.2.2
 [1.2.1]: https://github.com/naturallaw777/Sovran_Bitcoin/compare/1.2.0...1.2.1
 [1.2.0]: https://github.com/naturallaw777/Sovran_Bitcoin/compare/1.1.3...1.2.0

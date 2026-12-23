@@ -141,6 +141,9 @@ let
   nbLib = config.nix-bitcoin.lib;
   secretsDir = config.nix-bitcoin.secretsDir;
 
+  # Written by the btcpayserver preStart when LND is the lightning backend
+  btcpayCaBundle = "/run/btcpayserver/ca-bundle.crt";
+
 in {
   inherit options;
 
@@ -310,6 +313,19 @@ in {
     })
 
     (mkIf (cfg.btcpayserver.enable && cfg.btcpayserver.lightningBackend == "lnd") {
+      # BTCPay Server >= 2.5.0 (BTCPayServer.Lightning >= 1.8) ignores
+      # `certfilepath` in the connection string and validates LND's certificate
+      # against the system CAs, which rejects LND's self-signed certificate
+      # (`UntrustedRoot`). Trust that certificate in addition to the system CAs,
+      # for this service only. `certfilepath` is kept for older packages.
+      systemd.services.btcpayserver = {
+        environment.SSL_CERT_FILE = btcpayCaBundle;
+        preStart = ''
+          cat ${config.environment.etc."ssl/certs/ca-certificates.crt".source} \
+            ${config.services.lnd.certPath} > ${btcpayCaBundle}
+        '';
+      };
+
       services.lnd = {
         enable = true;
         macaroons.btcpayserver = {
