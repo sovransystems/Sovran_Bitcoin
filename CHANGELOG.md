@@ -6,6 +6,23 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- GitHub Actions CI: evaluates all flake outputs and demo systems, and builds
+  the checks and vendored packages on every push to `main` and pull request. A
+  weekly run repeats this against the newest `nixos-unstable`.
+- Contribution guide, bug report form, and pull request template.
+
+### Fixed
+
+- `nix flake check` no longer builds or downloads the complete demo systems.
+  Those two checks now only evaluate them, as intended.
+
+### Documentation
+
+- Pointed the README quick start, examples, security policy and changelog links
+  at `github.com/sovransystems`.
+
 ## [1.2.4] - 2026-12-23
 
 ### Fixed
@@ -689,17 +706,17 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 - Initial tagged release.
 
-[Unreleased]: https://github.com/naturallaw777/Sovran_Bitcoin/compare/1.2.4...HEAD
-[1.2.4]: https://github.com/naturallaw777/Sovran_Bitcoin/compare/1.2.3...1.2.4
-[1.2.3]: https://github.com/naturallaw777/Sovran_Bitcoin/compare/1.2.2...1.2.3
-[1.2.2]: https://github.com/naturallaw777/Sovran_Bitcoin/compare/1.2.1...1.2.2
-[1.2.1]: https://github.com/naturallaw777/Sovran_Bitcoin/compare/1.2.0...1.2.1
-[1.2.0]: https://github.com/naturallaw777/Sovran_Bitcoin/compare/1.1.3...1.2.0
-[1.1.3]: https://github.com/naturallaw777/Sovran_Bitcoin/compare/1.1.2...1.1.3
-[1.1.2]: https://github.com/naturallaw777/Sovran_Bitcoin/compare/1.1.1...1.1.2
-[1.1.1]: https://github.com/naturallaw777/Sovran_Bitcoin/compare/1.1.0...1.1.1
-[1.1.0]: https://github.com/naturallaw777/Sovran_Bitcoin/compare/1.0.3...1.1.0
-[1.0.3]: https://github.com/naturallaw777/Sovran_Bitcoin/compare/1.0.2...1.0.3
-[1.0.2]: https://github.com/naturallaw777/Sovran_Bitcoin/compare/1.0.1...1.0.2
-[1.0.1]: https://github.com/naturallaw777/Sovran_Bitcoin/compare/1.0.0...1.0.1
-[1.0.0]: https://github.com/naturallaw777/Sovran_Bitcoin/releases/tag/1.0.0
+[Unreleased]: https://github.com/sovransystems/Sovran_Bitcoin/compare/1.2.4...HEAD
+[1.2.4]: https://github.com/sovransystems/Sovran_Bitcoin/compare/1.2.3...1.2.4
+[1.2.3]: https://github.com/sovransystems/Sovran_Bitcoin/compare/1.2.2...1.2.3
+[1.2.2]: https://github.com/sovransystems/Sovran_Bitcoin/compare/1.2.1...1.2.2
+[1.2.1]: https://github.com/sovransystems/Sovran_Bitcoin/compare/1.2.0...1.2.1
+[1.2.0]: https://github.com/sovransystems/Sovran_Bitcoin/compare/1.1.3...1.2.0
+[1.1.3]: https://github.com/sovransystems/Sovran_Bitcoin/compare/1.1.2...1.1.3
+[1.1.2]: https://github.com/sovransystems/Sovran_Bitcoin/compare/1.1.1...1.1.2
+[1.1.1]: https://github.com/sovransystems/Sovran_Bitcoin/compare/1.1.0...1.1.1
+[1.1.0]: https://github.com/sovransystems/Sovran_Bitcoin/compare/1.0.3...1.1.0
+[1.0.3]: https://github.com/sovransystems/Sovran_Bitcoin/compare/1.0.2...1.0.3
+[1.0.2]: https://github.com/sovransystems/Sovran_Bitcoin/compare/1.0.1...1.0.2
+[1.0.1]: https://github.com/sovransystems/Sovran_Bitcoin/compare/1.0.0...1.0.1
+[1.0.0]: https://github.com/sovransystems/Sovran_Bitcoin/releases/tag/1.0.0

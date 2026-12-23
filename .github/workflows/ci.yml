@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    # Weekly run against the newest nixos-unstable (see "Use latest nixpkgs")
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # Installs upstream Nix, the one NixOS uses. Determinate Nix fails on
+      # tests/bitcoin-btcpay-hardening.nix, which reads generated config files
+      # from the store during evaluation.
+      - name: Install Nix
+        uses: cachix/install-nix-action@f0447bf06aa65bf41cbcb8dc59be1676534b620c # v32.1.1
+
+      # Hosts usually pair this flake with their own, newer nixpkgs. The weekly
+      # run finds upstream breakage before users do. Nothing is committed.
+      - name: Use latest nixpkgs (weekly run only)
+        if: github.event_name == 'schedule'
+        run: nix flake update nixpkgs
+
+      - name: Evaluate all outputs and run all checks
+        run: nix flake check -L
+
+      - name: Build packages
+        run: nix build -L --no-link .#nwc .#mempool-backend .#mempool-frontend

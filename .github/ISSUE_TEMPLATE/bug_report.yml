@@ -1,0 +1,57 @@
+name: Bug report
+description: Report a problem with the Sovran_Bitcoin flake
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Security problem?** Do not open a public issue; follow `SECURITY.md`.
+        **Never post** seed words, macaroons, `lndconnect` or `nostr+walletconnect` URIs, or passwords.
+
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      options:
+        - bitcoind
+        - electrs
+        - LND / lndconnect
+        - BTCPay Server / NBXplorer
+        - RTL
+        - Mempool
+        - NWC
+        - LNURL
+        - Other
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Sovran_Bitcoin version or commit
+      placeholder: "e.g. 1.2.4"
+    validations:
+      required: true
+
+  - type: input
+    id: nixpkgs
+    attributes:
+      label: nixpkgs revision of your system
+      description: Output of `nixos-version --json`
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant logs
+      description: For example `journalctl -u btcpayserver -u lnd -b`. Remove onion addresses, domains, node pubkeys and credentials.
+      render: shell
